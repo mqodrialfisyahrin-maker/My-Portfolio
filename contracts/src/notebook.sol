@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 contract notebook {
-    string private note;
+    string public note;
     uint256 public favoriteNumber;
     address public owner;
 
