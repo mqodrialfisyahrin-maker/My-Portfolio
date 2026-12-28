@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {notebook} from "../src/notebook.sol";
 
-contract notebookTest is test {
+contract notebookTest is Test {
     notebook noteBook;
 
     function setUp() public {
