@@ -23,6 +23,6 @@ contract notebook is test {
 
     function testFuzz_setFavNum(uint256 x) public {
         noteBook.setFavoriteNum(x);
-        assertEq(noteBook.favoriteNumber(),x)
+        assertEq(noteBook.favoriteNumber(),x);
     }
 }

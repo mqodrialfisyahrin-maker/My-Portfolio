@@ -12,7 +12,7 @@ contract notebook {
         favoriteNumber = 0;
     }
 
-    event noted(address indexed _sender,string memory _note);
+    event noted(address indexed _sender,string _note);
     modifier onlyOwner() {
         require(msg.sender == owner, "Only owner can run this");
         _;
