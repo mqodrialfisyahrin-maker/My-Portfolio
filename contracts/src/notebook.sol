@@ -19,8 +19,8 @@ contract notebook {
     }
 
     function write(string memory _text) public onlyOwner{
-      note = text;
-      emit noted(msg.sender,text)
+      note = _text;
+      emit noted(msg.sender,_text);
     }
 
     function seeNote() public view returns(string memory) {
