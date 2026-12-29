@@ -15,34 +15,33 @@ contract TimeLockedSavings {
         balances[msg.sender] += msg.value;
         unlockTime[msg.sender] = block.timestamp + lockDuration;
 
-        emit deposited(msg.sender,msg.value,unlockTime[msg.sender]);
+        emit deposited(msg.sender, msg.value, unlockTime[msg.sender]);
     }
 
     function withdraw(uint256 amount) external {
         require(amount > 0, "Amount cannot be zero");
 
         // forge-lint: disable-next-line(block-timestamp)
-        require(block.timestamp >= unlockTime[msg.sender], "Sorry not this time");
+        require(block.timestamp >= unlockTime[msg.sender], "Failed, still locked");
 
-        require(balances[msg.sender] < amount,"Your Balance Insufficient!");
+        require(balances[msg.sender] >= amount, "Insufficient Balances!");
 
         balances[msg.sender] -= amount;
         emit Withdrawn(msg.sender, amount);
 
         (bool ok, ) = msg.sender.call{value: amount}("");
-        require(ok,"Transfer Failed");
-        
+        require(ok, "Transfer Failed");
     }
 
     function extendLock(uint256 extraTime) external {
         unlockTime[msg.sender] += extraTime;
     }
 
-    function getBalance(address user) external view returns(uint256) {
+    function getBalance(address user) external view returns (uint256) {
         return balances[user];
     }
 
-    function getUnlockTime(address user) external view returns(uint256) {
+    function getUnlockTime(address user) external view returns (uint256) {
         return unlockTime[user];
     }
 }

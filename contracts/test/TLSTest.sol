@@ -21,19 +21,15 @@ contract TLSTest is Test {
 
     function test_DepositSetBalance() public {
         vm.deal(alice, 10 ether);
-
         vm.prank(alice);
-        
         savings.deposit{value: 1 ether}(1 days);
         assertEq(savings.getBalance(alice), 1 ether);
     }
 
     function test_DepositSetsUnlockTime() public {
         vm.deal(alice, 10 ether);
-
         uint256 expected = block.timestamp + 1 days;
         vm.prank(alice);
-
         savings.deposit{value: 1 ether}(1 days);
         assertEq(savings.getUnlockTime(alice), expected);
     }
@@ -52,9 +48,10 @@ contract TLSTest is Test {
         vm.deal(bob, 10 ether);
         vm.prank(bob);
         savings.deposit{value: 2 ether}(1 days);
-        
+
+        vm.warp(savings.getUnlockTime(bob) + 1);
+
         vm.prank(bob);
-        vm.warp(savings.getUnlockTime(bob) + 1 );
         savings.withdraw(2 ether);
         assertEq(savings.getBalance(bob), 0);
     }
@@ -69,23 +66,21 @@ contract TLSTest is Test {
         vm.prank(bob);
         vm.expectRevert("Insufficient Balances!");
         savings.withdraw(2 ether);
-        assertEq(savings.getBalance(bob), 1);
+        assertEq(savings.getBalance(bob), 1 ether);
     }
 
     function test_BalanceAreSeparate() public {
         vm.deal(alice, 5 ether);
         vm.deal(bob, 5 ether);
-       
+
         vm.prank(alice);
         savings.getBalance(alice);
         vm.prank(bob);
         savings.getBalance(bob);
-
     }
 
     function test_ExtendLockIncreaseTime() public {
         vm.deal(alice, 10 ether);
-
         vm.prank(alice);
         savings.deposit{value: 1 ether}(1 days);
 

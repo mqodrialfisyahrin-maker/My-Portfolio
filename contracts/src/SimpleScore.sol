@@ -17,9 +17,8 @@ contract SimpleScore {
         score = 0;
     }
 
-    function getScore() external view returns(uint256) {
+    function getScore() external view returns (uint256) {
         return score;
     }
 }
 
-            

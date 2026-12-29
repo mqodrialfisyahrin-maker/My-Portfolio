@@ -12,18 +12,18 @@ contract notebook {
         favoriteNumber = 0;
     }
 
-    event noted(address indexed _sender,string _note);
+    event noted(address indexed _sender, string _note);
     modifier onlyOwner() {
         require(msg.sender == owner, "Only owner can run this");
         _;
     }
 
-    function write(string memory _text) public onlyOwner{
-      note = _text;
-      emit noted(msg.sender,_text);
+    function write(string memory _text) public onlyOwner {
+        note = _text;
+        emit noted(msg.sender, _text);
     }
 
-    function seeNote() public view returns(string memory) {
+    function seeNote() public view returns (string memory) {
         return note;
     }
 
@@ -35,7 +35,7 @@ contract notebook {
         favoriteNumber++;
     }
 
-    function seeTheFavNum() public view returns(uint256) {
+    function seeTheFavNum() public view returns (uint256) {
         return favoriteNumber;
     }
 }

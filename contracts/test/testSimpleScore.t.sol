@@ -12,7 +12,7 @@ contract SimpleScoreTest is Test {
     }
 
     function test_InitialScoreIsZero() public view {
-        assertEq(game.score(),0);
+        assertEq(game.score(), 0);
     }
 
     function test_AddPoints() public {
