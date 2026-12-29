@@ -7,12 +7,12 @@ import {TipJar} from "../src/TipJar.sol";
 contract TipJarTest is Test {
     TipJar jar;
 
-    function setUp() {
+    function setUp() public {
         jar = new TipJar();
     }
 
     function test_OwnerIsDeployer() public view {
-        assertEq(jar.owner(), owner);
+        assertEq(jar.owner(), address(this));
     }
 
     function test_InitialBalanceIsZero() public view {
@@ -38,7 +38,7 @@ contract TipJarTest is Test {
 
     function test_RevertWhen_NonOwnerWithdraws() public {
         address thief = address(0xABCD);
-        vm.prank(pencuri);
+        vm.prank(thief);
         vm.expectRevert();
         jar.withdraw();
     }
