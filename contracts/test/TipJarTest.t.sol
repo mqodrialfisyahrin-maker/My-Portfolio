@@ -20,18 +20,18 @@ contract TipJarTest is Test {
     }
 
     function test_TipIncreaseBalance() public {
-        jar.tip(1 ether);
+        jar.tip{value: 1 ether}();
         assertEq(jar.getBalance(),1 ether);
     }
 
     function test_TwoTipsAccumulate() public {
-        jar.tip(1 ether);
-        jar.tip(1 ether);
+        jar.tip{value: 1 ether}();
+        jar.tip{value: 1 ether}();
         assertEq(jar.getBalance(), 2 ether);
     }
 
     function test_WithdrawEmptiesContract()  public {
-        jar.tip(1 ether);
+        jar.tip{value: 1 ether}();
         jar.withdraw();
         assertEq(jar.getBalance(), 0);
     }
