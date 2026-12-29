@@ -37,7 +37,7 @@ contract TipJarTest is Test {
     }
 
     function test_RevertWhen_NonOwnerWithdraws() public {
-        address thief = address(0xTHIEF);
+        address thief = address(0xABCD);
         vm.prank(pencuri);
         vm.expectRevert();
         jar.withdraw();
