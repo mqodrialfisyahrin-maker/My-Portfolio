@@ -22,9 +22,9 @@ contract TimeLockedSavings {
         require(amount > 0, "Amount cannot be zero");
 
         // forge-lint: disable-next-line(block-timestamp)
-        require(block.timestamp >= unlockTime[msg.sender], "Sorry not this time");
+        require(block.timestamp >= unlockTime[msg.sender], "Failed, still locked");
 
-        require(balances[msg.sender] < amount,"Your Balance Insufficient!");
+        require(balances[msg.sender] < amount, "Insufficient Balances!");
 
         // forge-lint: disable-next-line(missing-events-access-control)
         balances[msg.sender] -= amount;
