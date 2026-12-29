@@ -32,7 +32,7 @@ contract TLSTest is Test {
         vm.deal(alice, 10 ether);
 
         uint256 expected = block.timestamp + 1 days;
-        vm.prank(alice)
+        vm.prank(alice);
 
         savings.deposit{value: 1 ether}(1 days);
         assertEq(savings.getUnlockTime(alice) expected);
