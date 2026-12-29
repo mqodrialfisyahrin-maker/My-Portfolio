@@ -6,7 +6,7 @@ import {TimeLockedSavings} from "../src/TimeLockedSavings.sol";
 
 contract TLSTest is Test {
     TimeLockedSavings savings;
-    address alice = address(0xALICE);
+    address alice = address(0xA11CE);
     address bob = address(0xB0B);
 
     receive() external payable {}
