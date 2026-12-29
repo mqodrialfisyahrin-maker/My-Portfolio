@@ -35,7 +35,7 @@ contract TLSTest is Test {
         vm.prank(alice);
 
         savings.deposit{value: 1 ether}(1 days);
-        assertEq(savings.getUnlockTime(alice) expected);
+        assertEq(savings.getUnlockTime(alice), expected);
     }
 
     function test_WithdrawBeforeUnlockReverts() public {
