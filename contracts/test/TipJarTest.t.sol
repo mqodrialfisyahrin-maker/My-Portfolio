@@ -6,13 +6,16 @@ import {TipJar} from "../src/TipJar.sol";
 
 contract TipJarTest is Test {
     TipJar jar;
+    address owner = address(this);
+
+    receive() external payable {}
 
     function setUp() public {
         jar = new TipJar();
     }
 
     function test_OwnerIsDeployer() public view {
-        assertEq(jar.owner(), address(this));
+        assertEq(jar.owner(), owner);
     }
 
     function test_InitialBalanceIsZero() public view {
