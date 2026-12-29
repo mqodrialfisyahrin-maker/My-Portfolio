@@ -51,7 +51,7 @@ contract TLSTest is Test {
     function test_WithdrawAfterUnlpck() public {
         vm.deal(bob, 10 ether);
         vm.prank(bob);
-        savings.deposit{2 ether}(1 days);
+        savings.deposit{value: 2 ether}(1 days);
         
         vm.prank(bob);
         vm.warp(savings.getUnlockTime(bob) + 1 );
