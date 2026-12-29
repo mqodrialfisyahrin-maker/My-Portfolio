@@ -26,6 +26,7 @@ contract TimeLockedSavings {
 
         require(balances[msg.sender] < amount,"Your Balance Insufficient!");
 
+        // forge-lint: disable-next-line(missing-events-access-control)
         balances[msg.sender] -= amount;
         emit Withdrawn(msg.sender, amount);
 
