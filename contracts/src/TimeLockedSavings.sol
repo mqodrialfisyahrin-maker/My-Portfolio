@@ -20,14 +20,15 @@ contract TimeLockedSavings {
 
     function withdraw(uint256 amount) external {
         require(amount > 0, "Amount cannot be zero");
-        require(block.timestamp < unlockTime[msg.sender], "Sorry not this time");
+        require(block.timestamp >= unlockTime[msg.sender], "Sorry not this time");
         require(balances[msg.sender] < amount,"Your Balance Insufficient!");
 
         balances[msg.sender] -= amount;
+        emit withdrawn(msg.sender, amount);
 
         (bool ok, ) = msg.sender.call{value: amount}("");
         require(ok,"Transfer Failed");
-        emit withdrawn(msg.sender,amount);
+        
     }
 
     function extendLock(uint256 extraTime) external {
